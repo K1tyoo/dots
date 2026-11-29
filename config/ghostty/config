@@ -1,42 +1,35 @@
-# --- Theme and Colors ---
-theme = light:Cursor Light,dark:Cursor Dark
+theme = Vesper
 macos-titlebar-style = tabs
 macos-window-shadow = true
 
-# --- Typography ---
-font-family = ComicShannsMono Nerd Font
+font-family = Berkeley Mono
 font-family = PingFang SC
 font-size = 12
 font-thicken = true
-adjust-cell-height = 25%
+adjust-cell-height = 20%
 unfocused-split-opacity = 0.55
 window-subtitle = working-directory
-window-theme = system
+window-theme = dark
 window-width = 140
 window-height = 40
 window-padding-x = 8
 window-padding-y = 8
 macos-option-as-alt = true
 
-# --- Cursor ---
 cursor-style = block
 cursor-style-blink = true
 cursor-opacity = 0.8
 
-# --- Mouse ---
 mouse-hide-while-typing = true
 copy-on-select = clipboard
 
-# --- Security ---
 clipboard-paste-protection = true
 clipboard-paste-bracketed-safe = true
 
-# --- Shell Integration ---
 shell-integration = zsh
 shell-integration-features = no-cursor,ssh-env,ssh-terminfo
 keybind = shift+enter=text:\x1b\r
 
-# --- Performance ---
 scrollback-limit = 200000000
 auto-update-channel = tip
 notify-on-command-finish = always

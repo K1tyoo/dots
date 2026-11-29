@@ -16,7 +16,6 @@
     idiomatic_version_file_enable_tools = ["node", "python", "rust", "go"]
   '';
 
-  # fd (better find) - installed via homebrew but configure here
   programs.fd = {
     enable = true;
     package = null;
@@ -29,7 +28,6 @@
     ];
   };
 
-  # ripgrep config
   home.file.".ripgreprc".text = ''
     --smart-case
     --hidden
@@ -45,37 +43,27 @@
 
   programs.btop = {
     enable = true;
-    package = null; # installed via homebrew
+    package = null;
     settings = {
-      color_theme = "cursor-light";
+      color_theme = "vesper";
       theme_background = true;
     };
   };
-  home.file.".config/btop/themes/cursor-dark.theme".source = ../../config/btop/themes/cursor-dark.theme;
-  home.file.".config/btop/themes/cursor-light.theme".source = ../../config/btop/themes/cursor-light.theme;
-  home.file.".config/btop/cursor-dark.conf".source = ../../config/btop/cursor-dark.conf;
-  home.file.".config/btop/cursor-light.conf".source = ../../config/btop/cursor-light.conf;
+  home.file.".config/btop/themes/vesper.theme".source = ../../config/btop/themes/vesper.theme;
 
   programs.bat = {
     enable = true;
     config = {
-      theme = "auto:system";
-      "theme-light" = "Cursor Light";
-      "theme-dark" = "Cursor Dark";
+      theme = "Vesper";
       style = "numbers,changes";
       tabs = "2";
     };
-    themes."Cursor Dark" = {
+    themes.Vesper = {
       src = ../../config/bat/themes;
-      file = "cursor-dark.tmTheme";
-    };
-    themes."Cursor Light" = {
-      src = ../../config/bat/themes;
-      file = "cursor-light.tmTheme";
+      file = "Vesper.tmTheme";
     };
   };
 
-  # gh
   programs.gh = {
     enable = true;
     settings = {

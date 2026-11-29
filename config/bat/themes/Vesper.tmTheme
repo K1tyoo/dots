@@ -1,0 +1,87 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
+<plist version="1.0">
+<dict>
+	<key>name</key>
+	<string>Vesper</string>
+	<key>settings</key>
+	<array>
+		<dict>
+			<key>settings</key>
+			<dict>
+				<key>background</key>
+				<string>#101010</string>
+				<key>foreground</key>
+				<string>#FFFFFF</string>
+				<key>caret</key>
+				<string>#FFC799</string>
+				<key>selection</key>
+				<string>#282828</string>
+				<key>lineHighlight</key>
+				<string>#1A1A1A</string>
+				<key>gutter</key>
+				<string>#101010</string>
+				<key>gutterForeground</key>
+				<string>#7E7E7E</string>
+				<key>invisibles</key>
+				<string>#505050</string>
+			</dict>
+		</dict>
+		<dict>
+			<key>name</key>
+			<string>Comments</string>
+			<key>scope</key>
+			<string>comment</string>
+			<key>settings</key>
+			<dict>
+				<key>foreground</key>
+				<string>#5C5C5C</string>
+			</dict>
+		</dict>
+		<dict>
+			<key>name</key>
+			<string>Strings and inserted text</string>
+			<key>scope</key>
+			<string>string, markup.raw, markup.inserted</string>
+			<key>settings</key>
+			<dict>
+				<key>foreground</key>
+				<string>#99FFE4</string>
+			</dict>
+		</dict>
+		<dict>
+			<key>name</key>
+			<string>Keywords and punctuation</string>
+			<key>scope</key>
+			<string>keyword, storage, punctuation, meta.preprocessor</string>
+			<key>settings</key>
+			<dict>
+				<key>foreground</key>
+				<string>#A0A0A0</string>
+			</dict>
+		</dict>
+		<dict>
+			<key>name</key>
+			<string>Functions, types and constants</string>
+			<key>scope</key>
+			<string>entity.name.function, support.function, entity.name.type, entity.name.class, support.type, support.class, constant, entity.name.tag, markup.heading, markup.changed</string>
+			<key>settings</key>
+			<dict>
+				<key>foreground</key>
+				<string>#FFC799</string>
+			</dict>
+		</dict>
+		<dict>
+			<key>name</key>
+			<string>Invalid and deleted text</string>
+			<key>scope</key>
+			<string>invalid, markup.deleted</string>
+			<key>settings</key>
+			<dict>
+				<key>foreground</key>
+				<string>#FF8080</string>
+			</dict>
+		</dict>
+	</array>
+</dict>
+</plist>

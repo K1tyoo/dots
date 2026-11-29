@@ -9,7 +9,6 @@
     taps = [];
 
     brews = [
-      # core
       "bash"
       "starship"
       "tmux"
@@ -17,16 +16,14 @@
       "btop"
       "mole"
 
-      # search & navigation
       "fd"
       "fzf"
       "ripgrep"
       "zoxide"
       "eza"
       "bat"
-      "television" # modern fzf
+      "television"
 
-      # dev tools
       "ast-grep"
       "gh"
       "git-lfs"
@@ -36,39 +33,34 @@
       "glow"
       "awscli"
       "tlrc"
+      "docker"
 
-      # languages & runtimes
       "mise"
       "pipx"
       "uv"
-      "ruff"      # linter + formatter
+      "ruff"
       "ty"
 
-      # media
       "ffmpeg"
       "imagemagick"
       "poppler"
       "resvg"
 
-      # data
       "jq"
       "sqlite"
       "redis"
       "postgresql@18"
 
-      # network
       "curl"
       "wget"
       "cloudflared"
       "nginx"
       "openssh"
 
-      # compression
       "sevenzip"
       "zstd"
       "xz"
 
-      # build deps (often pulled in by others, but explicit is good)
       "openssl@3"
       "readline"
       "ncurses"
@@ -77,7 +69,6 @@
     ];
 
     casks = [
-      # software
       "alcove"
       "cleanshot"
       "iina"
@@ -87,24 +78,21 @@
       "notion"
       "raycast"
       "chatgpt"
-      "claude"
       "grok-bot"
       "linear"
-      "zotero"
+      "telegram"
+      "tailscale-app"
+      "surge"
 
-      # dev
       "ghostty"
       "cursor"
+      "docker-desktop"
       "git-credential-manager"
       "google-chrome"
-      "helium-browser"
-      "hoppscotch"
-      "paper-design"
       "figma"
 
-      # fonts
-      "font-paper-mono"
-      "font-comic-shanns-mono-nerd-font"
+      "font-geist"
+      "font-geist-mono-nerd-font"
     ];
   };
 }

@@ -1,8 +1,6 @@
--- leader key
 vim.g.mapleader = " "
 vim.g.maplocalleader = " "
 
--- sensible defaults
 vim.opt.number = true
 vim.opt.relativenumber = false
 vim.opt.tabstop = 2
@@ -29,12 +27,10 @@ vim.opt.termguicolors = true
 vim.opt.winborder = "rounded"
 vim.opt.smoothscroll = true
 
--- sync clipboard
 vim.schedule(function()
   vim.opt.clipboard = "unnamedplus"
 end)
 
--- basic keymaps
 vim.keymap.set("n", "<Esc>", "<cmd>nohlsearch<CR>")
 vim.keymap.set("n", "<leader>q", vim.diagnostic.setloclist, { desc = "Open diagnostic quickfix list" })
 vim.keymap.set("t", "<Esc><Esc>", "<C-\\><C-n>", { desc = "Exit terminal mode" })
@@ -45,7 +41,6 @@ vim.keymap.set("n", "<C-k>", "<C-w><C-k>", { desc = "Move focus up" })
 vim.keymap.set("n", "<C-d>", "<C-d>zz", { desc = "Scroll down with centering" })
 vim.keymap.set("n", "<C-u>", "<C-u>zz", { desc = "Scroll up with centering" })
 
--- highlight on yank
 vim.api.nvim_create_autocmd("TextYankPost", {
   group = vim.api.nvim_create_augroup("highlight-yank", { clear = true }),
   callback = function()
@@ -62,7 +57,6 @@ vim.api.nvim_create_autocmd("CmdlineLeave", {
   end,
 })
 
--- bootstrap lazy.nvim
 local lazypath = vim.fn.stdpath("data") .. "/lazy/lazy.nvim"
 if not (vim.uv or vim.loop).fs_stat(lazypath) then
   local out = vim.fn.system({
@@ -80,38 +74,18 @@ end
 vim.opt.rtp:prepend(lazypath)
 
 require("lazy").setup({
-  -- colorscheme
   {
-    "k1tyoodev/cursor.nvim",
+    "nexxeln/vesper.nvim",
     lazy = false,
     priority = 1000,
     config = function()
-      local function sync_cursor_theme()
-        local background = vim.fn.trim(vim.fn.system({ vim.fn.expand("~/.config/theme/current-appearance") }))
-        local colorscheme = "cursor-" .. background
-
-        vim.o.background = background
-        if vim.g.colors_name ~= colorscheme then
-          vim.cmd.colorscheme(colorscheme)
-        end
-
-        -- cursor.nvim carries the right palette, but some of its generic
-        -- Tree-sitter/LSP mappings do not match Cursor's TextMate scopes.
-        require("cursor-highlights").apply(background)
-      end
-
-      sync_cursor_theme()
-      vim.api.nvim_create_autocmd({ "FocusGained", "VimResume" }, {
-        group = vim.api.nvim_create_augroup("cursor-theme", { clear = true }),
-        callback = sync_cursor_theme,
-      })
+      vim.o.background = "dark"
+      vim.cmd.colorscheme("vesper")
     end,
   },
 
-  -- detect indent
   { "NMAC427/guess-indent.nvim", opts = {} },
 
-  -- telescope
   {
     "nvim-telescope/telescope.nvim",
     event = "VimEnter",
@@ -165,7 +139,6 @@ require("lazy").setup({
     end,
   },
 
-  -- oil.nvim
   {
     "stevearc/oil.nvim",
     lazy = false,
@@ -198,7 +171,6 @@ require("lazy").setup({
     end,
   },
 
-  -- lsp
   {
     "neovim/nvim-lspconfig",
     dependencies = {
@@ -283,7 +255,6 @@ require("lazy").setup({
     end,
   },
 
-  -- blink.cmp
   {
     "saghen/blink.cmp",
     event = "VimEnter",
@@ -323,7 +294,6 @@ require("lazy").setup({
     },
   },
 
-  -- treesitter
   {
     "nvim-treesitter/nvim-treesitter",
     lazy = false,
@@ -340,7 +310,6 @@ require("lazy").setup({
     end,
   },
 
-  -- treesitter textobjects
   {
     "nvim-treesitter/nvim-treesitter-textobjects",
     branch = "main",
@@ -370,10 +339,8 @@ require("lazy").setup({
     end,
   },
 
-  -- comments
   { "numToStr/Comment.nvim", opts = {} },
 
-  -- mini.nvim
   {
     "nvim-mini/mini.nvim",
     config = function()
@@ -415,7 +382,6 @@ require("lazy").setup({
     end,
   },
 
-  -- flash.nvim
   {
     "folke/flash.nvim",
     event = "VeryLazy",

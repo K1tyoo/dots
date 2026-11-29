@@ -25,8 +25,6 @@
   users.users.${username} = {
     name = username;
     home = "/Users/${username}";
-    # Admin users are not managed through users.knownUsers; keep the desired
-    # login shell documented here and switch it with chsh during setup.
     shell = "/bin/zsh";
   };
 

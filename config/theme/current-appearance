@@ -1,7 +1,0 @@
-#!/usr/bin/env bash
-
-if [[ "$(defaults read -g AppleInterfaceStyle 2>/dev/null)" == "Dark" ]]; then
-  printf 'dark\n'
-else
-  printf 'light\n'
-fi

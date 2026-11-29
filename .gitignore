@@ -1,28 +1,22 @@
-# nix
 result
 result-*
 .direnv
 
-# secrets (never commit)
 secrets/*.json
 secrets/*.token
 **/*secret*
 **/*credential*
 
-# raycast (synced via raycast itself)
 config/raycast/
 
-# editor
 .idea/
 .vscode/
 *.swp
 *.swo
 *~
 
-# logs
 *.log
 .nvimlog
 
-# os
 .DS_Store
 Thumbs.db

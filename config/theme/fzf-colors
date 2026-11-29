@@ -1,8 +1,3 @@
 #!/usr/bin/env bash
 
-if [[ "$(bash "$(dirname "$0")/current-appearance")" == "light" ]]; then
-  printf '%s\n' '--color=bg:#f3f3f3,bg+:#d9d9d9,fg:#252525,fg+:#252525,hl:#3c7cab,hl+:#6299c3,pointer:#3c7cab,prompt:#b8448b,info:#4c7f8c,border:#d9d9d9'
-else
-  # GrokNight bg_base
-  printf '%s\n' '--color=bg:#141414,bg+:#242424,fg:#F0F0F0,fg+:#F0F0F0,hl:#81A1C1,hl+:#87A6C4,pointer:#81A1C1,prompt:#B48EAD,info:#88C0D0,border:#242424'
-fi
+printf '%s\n' '--color=bg:#101010,bg+:#232323,fg:#A0A0A0,fg+:#FFFFFF,hl:#FFC799,hl+:#FFC799,pointer:#FFC799,prompt:#FFC799,info:#7E7E7E,border:#282828'

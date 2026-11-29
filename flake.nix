@@ -63,7 +63,6 @@
         ];
       };
 
-      # expose for `nix flake check`
       darwinPackages = self.darwinConfigurations.${host}.pkgs;
     };
 }

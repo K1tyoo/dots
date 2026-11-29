@@ -30,8 +30,8 @@
 
     settings = {
       user = {
-        name = "k1tyoodev";
-        email = "softdev.au@outlook.com";
+        name = "k1tyoo";
+        email = "softdev.au@gmail.com";
       };
 
       alias = {

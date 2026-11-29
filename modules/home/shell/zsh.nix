@@ -4,16 +4,19 @@
   programs.zsh = {
     enable = true;
     enableCompletion = true;
+    completionInit = ''
+      autoload -U compinit && compinit -d "''${ZDOTDIR:-$HOME}/.zcompdump-home-manager"
+    '';
     autosuggestion.enable = true;
     syntaxHighlighting.enable = true;
 
     initContent = ''
       bindkey -v
 
-      # homebrew
-      eval "$(/opt/homebrew/bin/brew shellenv zsh)"
+      if [[ -z "$HOMEBREW_PREFIX" || ":$PATH:" != *":/opt/homebrew/bin:"* ]]; then
+        eval "$(/opt/homebrew/bin/brew shellenv zsh)"
+      fi
 
-      # Keep PATH entries unique while preserving their declared priority.
       typeset -U path PATH
       path=(
         "$HOME/.local/bin"
@@ -28,35 +31,17 @@
 
       eval "$(/opt/homebrew/bin/mise activate zsh)"
 
-      # Match terminal tools to the macOS appearance.
-      __cursor_theme_sync() {
-        local appearance colors
-        appearance="$("$HOME/.config/theme/current-appearance")"
-        colors="$("$HOME/.config/theme/fzf-colors")"
+      fzf_colors="$("$HOME/.config/theme/fzf-colors")"
+      export FZF_DEFAULT_OPTS="--height=40% --layout=reverse --border $fzf_colors"
+      export _ZO_FZF_OPTS="--no-sort $fzf_colors"
+      unset fzf_colors
 
-        export FZF_DEFAULT_OPTS="--height=40% --layout=reverse --border $colors"
-        export _ZO_FZF_OPTS="--no-sort $colors"
-
-        if [[ "$appearance" == light ]]; then
-          export BTOP_CONFIG="$HOME/.config/btop/cursor-light.conf"
-        else
-          export BTOP_CONFIG="$HOME/.config/btop/cursor-dark.conf"
-        fi
-      }
-
-      autoload -Uz add-zsh-hook
-      add-zsh-hook precmd __cursor_theme_sync
-      __cursor_theme_sync
-
-      # Clear the previous autosuggestion color when reloading an existing shell.
       unset ZSH_AUTOSUGGEST_HIGHLIGHT_STYLE
 
-      # Local secrets (zsh format).
       if [[ -f "$HOME/.dots/secrets/github.zsh" ]]; then
         source "$HOME/.dots/secrets/github.zsh"
       fi
 
-      # proxy
       if /usr/bin/nc -z 127.0.0.1 6152 2>/dev/null; then
         export https_proxy=http://127.0.0.1:6152
         export http_proxy=http://127.0.0.1:6152
@@ -64,11 +49,6 @@
 
       o() {
         open "$@" -a Cursor
-      }
-
-      btop() {
-        __cursor_theme_sync
-        command btop --config "$BTOP_CONFIG" "$@"
       }
 
       rebuild() {
@@ -98,7 +78,6 @@
       pn = "pnpm";
       ds = "caffeinate -d";
 
-      # ai coding
       cc = "claude";
       c = "codex --yolo";
       a = "agent -f";
@@ -123,10 +102,10 @@
 
   programs.eza = {
     enable = true;
-    package = null; # installed via homebrew
+    package = null;
     enableZshIntegration = true;
     git = true;
-    icons = "auto";
+    icons = "never";
   };
 
   programs.direnv = {

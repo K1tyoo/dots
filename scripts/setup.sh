@@ -10,25 +10,20 @@ log() { echo -e "${BLUE}[*]${NC} $1"; }
 success() { echo -e "${GREEN}[✓]${NC} $1"; }
 error() { echo -e "${RED}[✗]${NC} $1"; exit 1; }
 
-# check if running on macOS
 [[ "$OSTYPE" == "darwin"* ]] || error "This setup only supports macOS"
 
-# this script installs user-scoped tools and only escalates where needed
 [[ "${EUID:-$(id -u)}" -ne 0 ]] || error "Run this script without sudo: bash ./scripts/setup.sh"
 
-# check architecture
 ARCH="$(uname -m)"
 [[ "$ARCH" == "arm64" ]] || error "This flake requires native Apple Silicon (arm64); detected $ARCH. On Apple Silicon, reopen Terminal without Rosetta."
 
 log "Starting setup..."
 
-# verify this personal flake can target the current Mac before installing Nix
 [[ "$(id -un)" == "k1tyoo" ]] || error "This flake targets macOS user k1tyoo; update flake.nix for this account first"
 HOSTNAME="$(scutil --get LocalHostName 2>/dev/null || hostname -s)"
 [[ "$HOSTNAME" == "kybook" ]] || error "This flake targets LocalHostName kybook; set it or add this Mac to flake.nix first"
 git --version >/dev/null 2>&1 || error "Git is required before setup can clone dots; install the Xcode Command Line Tools first"
 
-# 1. validate or clone the checkout before installing system tools
 DOTS_DIR="${DOTS_DIR:-$HOME/.dots}"
 DOTS_REPO_URL="${DOTS_REPO_URL:-https://github.com/k1tyoodev/dots.git}"
 [[ "$DOTS_DIR" == "$HOME/.dots" ]] || error "This config requires the checkout at $HOME/.dots"
@@ -54,7 +49,6 @@ done
 cd "$DOTS_DIR"
 success "Using validated checkout at $DOTS_DIR"
 
-# 2. install nix (if not installed)
 if ! command -v nix >/dev/null 2>&1; then
   log "Installing Nix via Determinate Systems installer"
   curl --proto '=https' --tlsv1.2 -sSf -L https://install.determinate.systems/nix | sh -s -- install
@@ -64,13 +58,11 @@ else
   success "Nix is already installed"
 fi
 
-# 3. create user directories
 mkdir -p "$DOTS_DIR/secrets" "$HOME/Pictures/Screenshots"
 
-# 4. first-time nix-darwin setup
 if ! command -v darwin-rebuild >/dev/null 2>&1; then
   log "Running first nix-darwin switch (requires sudo)"
-  sudo "$(command -v nix)" run nix-darwin -- switch --flake ".#$HOSTNAME"
+  sudo "$(command -v nix)" run --inputs-from . nix-darwin -- switch --flake ".#$HOSTNAME"
 else
   DARWIN_REBUILD_BIN="$(command -v darwin-rebuild)"
   log "Running darwin-rebuild (requires sudo)"
@@ -79,7 +71,6 @@ fi
 
 success "System configured"
 
-# 5. install language toolchains
 log "Installing Node.js, Python, Rust, and Go via mise"
 (cd "$HOME" && /opt/homebrew/bin/mise install)
 
@@ -88,7 +79,6 @@ log "Installing pnpm, Codex CLI, and portless via npm"
 (cd "$HOME" && /opt/homebrew/bin/mise exec -- npm install -g pnpm @openai/codex portless)
 /opt/homebrew/bin/mise reshim
 
-# 6. post-install reminders
 echo
 log "Post-install reminders:"
 echo "  1. Authenticate with GitHub:    gh auth login"
